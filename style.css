@@ -1,0 +1,450 @@
+
+/* 1. กำหนดรูปแบบพื้นฐาน */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+:root {
+    font-family: "Tahoma", sans-serif;
+    color: #243447;
+    background: #f4f8fc;
+}
+
+body {
+    min-height: 100vh;
+    background: #f4f8fc;
+}
+
+button,
+input,
+select {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+button:focus-visible,
+input:focus-visible,
+select:focus-visible {
+    outline: 3px solid #75b9ee;
+    outline-offset: 3px;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+/* 2. โครงสร้างหลัก */
+
+.app {
+    max-width: 1440px;
+    min-height: 100vh;
+    margin: auto;
+    padding: 24px 36px;
+}
+
+/* 3. ส่วนหัว */
+
+.topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 10px 0 25px;
+    border-bottom: 1px solid #e2eaf2;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.brand-icon {
+    width: 55px;
+    height: 55px;
+    display: grid;
+    place-items: center;
+    border-radius: 17px;
+    background: #dff1ff;
+    font-size: 28px;
+}
+
+.brand h1 {
+    font-size: 25px;
+    color: #225b85;
+}
+
+.brand p {
+    margin-top: 5px;
+    color: #7b8c9d;
+    font-size: 13px;
+}
+
+.header-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+/* 4. ปุ่ม */
+
+.button {
+    border: none;
+    border-radius: 10px;
+    padding: 12px 17px;
+    font-weight: bold;
+    transition: 0.2s;
+}
+
+.button:hover {
+    transform: translateY(-2px);
+}
+
+.primary {
+    color: white;
+    background: #287db5;
+}
+
+.primary:hover {
+    background: #206a9c;
+}
+
+.secondary {
+    color: #315d7c;
+    background: #e8f2fa;
+}
+
+.secondary:hover {
+    background: #d8eafa;
+}
+
+/* 5. Layout และ Sidebar */
+
+.layout {
+    display: grid;
+    grid-template-columns: 235px minmax(0, 1fr);
+    gap: 30px;
+    padding: 30px 0;
+}
+
+.sidebar {
+    padding: 22px;
+    background: white;
+    border: 1px solid #e7edf3;
+    border-radius: 17px;
+    height: fit-content;
+}
+
+.sidebar h2 {
+    font-size: 17px;
+    margin-bottom: 18px;
+}
+
+.category-list {
+    display: grid;
+    gap: 9px;
+}
+
+.category-button {
+    border: none;
+    text-align: left;
+    padding: 14px;
+    border-radius: 11px;
+    background: transparent;
+    color: #53677a;
+    font-weight: bold;
+    transition: 0.2s;
+}
+
+.category-button:hover {
+    background: #f0f6fb;
+}
+
+.category-button.active {
+    background: #e3f2fc;
+    color: #226eaa;
+}
+
+.sidebar-note {
+    margin-top: 30px;
+    padding: 13px;
+    border-radius: 11px;
+    background: #f4f9fd;
+    display: flex;
+    gap: 9px;
+    color: #72879a;
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+/* 6. พื้นที่เนื้อหา */
+
+.main-content {
+    min-width: 0;
+}
+
+.welcome {
+    margin-bottom: 25px;
+}
+
+.eyebrow {
+    color: #3995c9;
+    font-size: 11px;
+    letter-spacing: 2px;
+    font-weight: bold;
+}
+
+.welcome h2 {
+    margin: 9px 0;
+    font-size: 29px;
+}
+
+.welcome > p:last-child {
+    color: #8191a1;
+    font-size: 14px;
+}
+
+.toolbar {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 23px;
+}
+
+.toolbar input {
+    flex: 1;
+    min-width: 0;
+    padding: 13px 16px;
+    border: 1px solid #dfe7ee;
+    background: white;
+    border-radius: 11px;
+}
+
+/* 7. กล่องข้อความ */
+
+.message-grid {
+    display: grid;
+    grid-template-columns:
+        repeat(auto-fill, minmax(155px, 1fr));
+    gap: 17px;
+}
+
+.message-card {
+    position: relative;
+    min-width: 0;
+    background: white;
+    border: 1px solid #e5edf4;
+    border-radius: 15px;
+    padding: 12px;
+    box-shadow: 0 3px 12px rgba(35, 77, 110, 0.04);
+    transition: 0.2s;
+}
+
+.message-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(35, 77, 110, 0.1);
+}
+
+.message-main {
+    width: 100%;
+    min-height: 145px;
+    border: none;
+    border-radius: 10px;
+    background: #f5f9fc;
+    color: #29465e;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 13px;
+    padding: 13px;
+}
+
+.message-main:hover {
+    background: #eaf5fc;
+}
+
+.message-visual {
+    height: 75px;
+    width: 100%;
+    display: grid;
+    place-items: center;
+    font-size: 49px;
+}
+
+.message-visual img {
+    width: 75px;
+    height: 75px;
+    object-fit: contain;
+    border-radius: 10px;
+}
+
+.message-text {
+    font-size: 16px;
+    font-weight: bold;
+    text-align: center;
+    overflow-wrap: anywhere;
+    line-height: 1.5;
+}
+
+.card-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 7px;
+    margin-top: 9px;
+}
+
+.card-actions button {
+    border: none;
+    border-radius: 7px;
+    padding: 6px 9px;
+    background: #edf3f8;
+    color: #60798d;
+    font-size: 12px;
+}
+
+.card-actions button:hover {
+    background: #dcebf6;
+}
+
+.card-actions .delete-button:hover {
+    color: #b84242;
+    background: #ffeded;
+}
+
+.empty-state {
+    padding: 45px 15px;
+    text-align: center;
+    color: #8797a6;
+}
+
+/* 8. Footer */
+
+.footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 20px 0;
+    border-top: 1px solid #e2eaf2;
+    color: #8292a0;
+    font-size: 13px;
+}
+
+.stop-button {
+    border: none;
+    border-radius: 9px;
+    padding: 10px 14px;
+    background: #ffeded;
+    color: #be4545;
+    font-weight: bold;
+}
+
+/* 9. หน้าต่างเพิ่มและแก้ไขข้อมูล */
+
+.editor-dialog {
+    width: min(440px, calc(100% - 28px));
+    margin: auto;
+    padding: 26px;
+    border: none;
+    border-radius: 17px;
+    box-shadow: 0 15px 50px rgba(0, 0, 0, 0.18);
+}
+
+.editor-dialog::backdrop {
+    background: rgba(24, 45, 65, 0.48);
+}
+
+.editor-dialog h2 {
+    margin-bottom: 21px;
+}
+
+.editor-dialog label {
+    display: block;
+    margin: 14px 0 7px;
+    font-weight: bold;
+    font-size: 13px;
+}
+
+.editor-dialog input,
+.editor-dialog select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #dce5ec;
+    border-radius: 9px;
+    background: white;
+}
+
+.dialog-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 23px;
+}
+
+/* 10. รองรับโทรศัพท์และแท็บเล็ต */
+
+@media (max-width: 760px) {
+    .app {
+        padding: 15px;
+    }
+
+    .topbar {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .layout {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .sidebar {
+        padding: 15px;
+    }
+
+    .category-list {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .sidebar-note {
+        margin-top: 15px;
+    }
+
+    .toolbar {
+        flex-direction: column;
+    }
+
+    .toolbar button {
+        width: 100%;
+    }
+
+    .message-grid {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+        gap: 10px;
+    }
+
+    .welcome h2 {
+        font-size: 24px;
+    }
+}
+
+@media (max-width: 380px) {
+    .header-actions {
+        width: 100%;
+    }
+
+    .header-actions button {
+        flex: 1;
+    }
+
+    .message-main {
+        min-height: 125px;
+    }
+}

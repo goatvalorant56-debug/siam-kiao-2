@@ -1,0 +1,171 @@
+
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Siam Kiao เว็บไซต์ช่วยสื่อสารสำหรับทุกคน">
+    <title>Siam Kiao 2.0</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="app">
+
+        <header class="topbar">
+            <div class="brand">
+                <div class="brand-icon">💬</div>
+                <div>
+                    <h1>Siam Kiao</h1>
+                    <p>สื่อสารได้ในแบบของคุณ</p>
+                </div>
+            </div>
+
+            <div class="header-actions">
+                <button id="importButton" class="button secondary">
+                    นำเข้า JSON
+                </button>
+                <input
+                    id="importFile"
+                    type="file"
+                    accept=".json,application/json"
+                    hidden
+                >
+                <button id="exportButton" class="button secondary">
+                    ส่งออก JSON
+                </button>
+            </div>
+        </header>
+
+        <div class="layout">
+
+            <aside class="sidebar">
+                <h2>หมวดหมู่</h2>
+
+                <nav class="category-list">
+                    <button class="category-button active"
+                        data-category="needs">
+                        🥤 ความต้องการ
+                    </button>
+
+                    <button class="category-button"
+                        data-category="symptoms">
+                        🩺 อาการ
+                    </button>
+
+                    <button class="category-button"
+                        data-category="feelings">
+                        😊 ความรู้สึก
+                    </button>
+
+                    <button class="category-button"
+                        data-category="people">
+                        👨‍👩‍👧 บุคคล
+                    </button>
+                </nav>
+
+                <div class="sidebar-note">
+                    <span>💡</span>
+                    <p>เลือกปุ่มข้อความเพื่อให้เว็บไซต์อ่านข้อความออกเสียง</p>
+                </div>
+            </aside>
+
+            <main class="main-content">
+
+                <section class="welcome">
+                    <p class="eyebrow">COMMUNICATION BOARD</p>
+                    <h2 id="categoryTitle">ความต้องการ</h2>
+                    <p id="categoryDescription">
+                        เลือกข้อความที่ต้องการสื่อสาร
+                    </p>
+                </section>
+
+                <section class="toolbar">
+                    <input
+                        type="search"
+                        id="searchInput"
+                        placeholder="🔍 ค้นหาข้อความ..."
+                        aria-label="ค้นหาข้อความ"
+                    >
+
+                    <button id="addButton" class="button primary">
+                        + เพิ่มข้อความ
+                    </button>
+                </section>
+
+                <section
+                    id="messageGrid"
+                    class="message-grid"
+                    aria-label="รายการข้อความ"
+                ></section>
+
+                <p id="emptyState" class="empty-state" hidden>
+                    ไม่พบข้อความ ลองค้นหาคำอื่นหรือเพิ่มข้อความใหม่
+                </p>
+
+            </main>
+        </div>
+
+        <footer class="footer">
+            <span>💙 Siam Kiao 2.0</span>
+            <span id="statusMessage" role="status" aria-live="polite">
+                พร้อมใช้งาน
+            </span>
+            <button id="stopSpeechButton" class="stop-button">
+                ■ หยุดเสียง
+            </button>
+        </footer>
+    </div>
+
+    <dialog id="editorDialog" class="editor-dialog">
+        <form id="editorForm">
+            <h2 id="dialogTitle">เพิ่มข้อความใหม่</h2>
+
+            <label for="itemText">ข้อความ</label>
+            <input
+                id="itemText"
+                type="text"
+                maxlength="60"
+                placeholder="เช่น ฉันต้องการดื่มน้ำ"
+                required
+            >
+
+            <label for="itemEmoji">Emoji</label>
+            <input
+                id="itemEmoji"
+                type="text"
+                maxlength="12"
+                placeholder="เช่น 💧"
+            >
+
+            <label for="itemImage">ลิงก์รูปภาพ (ไม่บังคับ)</label>
+            <input
+                id="itemImage"
+                type="url"
+                placeholder="https://example.com/image.png"
+            >
+
+            <label for="itemCategory">หมวดหมู่</label>
+            <select id="itemCategory">
+                <option value="needs">ความต้องการ</option>
+                <option value="symptoms">อาการ</option>
+                <option value="feelings">ความรู้สึก</option>
+                <option value="people">บุคคล</option>
+            </select>
+
+            <div class="dialog-actions">
+                <button type="button" id="cancelButton"
+                    class="button secondary">
+                    ยกเลิก
+                </button>
+
+                <button type="submit" class="button primary">
+                    บันทึกข้อความ
+                </button>
+            </div>
+        </form>
+    </dialog>
+
+    <script src="script.js"></script>
+</body>
+</html>
